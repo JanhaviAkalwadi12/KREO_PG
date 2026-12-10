@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Registration Approvals | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="registrations">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Guest Registration Queue &amp; Verification</h2></div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Registration approvals">
+            <table class="data-table">
+              <thead><tr><th>Guest ID</th><th>Applicant</th><th>Room Preference</th><th>Submitted</th><th>Status</th><th>Decision</th></tr></thead>
+              <tbody id="registrations-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

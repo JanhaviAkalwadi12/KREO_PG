@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Security Deposits | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="deposits">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="deposit-form" class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Record Security Deposit</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="dep-guest-id">Guest</label><select id="dep-guest-id" required></select></div>
+            <div class="field"><label for="dep-amount">Amount (INR) *</label><input id="dep-amount" type="number" min="1" required></div>
+            <div class="field"><label for="dep-date">Collection Date *</label><input id="dep-date" type="date" required></div>
+            <div class="field"><label for="dep-mode">Mode</label><select id="dep-mode"><option>UPI</option><option>Bank Transfer</option><option>Cash</option></select></div>
+            <div class="field"><label for="dep-ref">Reference #</label><input id="dep-ref"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Record Security Deposit</button>
+        </form>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Security deposits">
+          <table class="data-table">
+            <thead><tr><th>Code</th><th>Guest</th><th>Collected</th><th>Deductions</th><th>Refunded</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="deposits-body"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>document.getElementById('dep-date').value=new Date().toISOString().slice(0,10);</script>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

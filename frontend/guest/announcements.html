@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Announcements &amp; Feedback | Guest Portal</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/guest.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="announcements">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <div class="charts-grid">
+          <section>
+            <h2 class="card-title mb-2">PG Notice Board &amp; Announcements</h2>
+            <div id="guest-announcements-list"></div>
+          </section>
+
+          <div id="feedback">
+          <form id="guest-feedback-form" class="card">
+            <div class="card-header"><h2 class="card-title">Submit PG Feedback &amp; Support Note</h2></div>
+            <div class="field"><label for="gfb-cat">Category</label><select id="gfb-cat"><option>Living Experience</option><option>Cleanliness</option><option>Staff Support</option><option>Food &amp; Mess</option><option>Security</option></select></div>
+            <div class="field"><label for="gfb-rating">Rating (1-5)</label><input id="gfb-rating" type="number" min="1" max="5" value="5" required></div>
+            <div class="field"><label for="gfb-comments">Feedback *</label><textarea id="gfb-comments" required></textarea></div>
+            <button type="submit" class="btn btn-primary">Send Feedback</button>
+          </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/guest.js"></script>
+</body>
+</html>

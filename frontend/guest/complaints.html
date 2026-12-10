@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>My Complaints | Guest Portal</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/guest.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-role="GUEST">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="complaint-create-form" class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Raise a Maintenance / Service Complaint</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="cmp-title">Title *</label><input id="cmp-title" required placeholder="Short summary of issue"></div>
+            <div class="field"><label for="cmp-cat">Category</label><select id="cmp-cat"><option>Plumbing</option><option>Electricity</option><option>Cleaning</option><option>Wi-Fi</option><option>Food</option><option>Room maintenance</option><option>Furniture</option><option>Laundry</option><option>Security</option><option>Other</option></select></div>
+            <div class="field"><label for="cmp-priority">Priority</label><select id="cmp-priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Emergency</option></select></div>
+            <div class="field"><label for="cmp-image">Attach Photo (optional)</label><input id="cmp-image" type="file" accept=".jpg,.jpeg,.png,.webp"></div>
+          </div>
+          <div class="field"><label for="cmp-desc">Description *</label><textarea id="cmp-desc" required></textarea></div>
+          <button type="submit" class="btn btn-primary">Submit Complaint</button>
+        </form>
+
+        <h2 class="card-title mb-2">My Complaint History</h2>
+        <div id="complaints-list"></div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/complaints.js"></script>
+</body>
+</html>

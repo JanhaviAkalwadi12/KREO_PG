@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>My Room &amp; Requests | Guest Portal</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/guest.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="room">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <section class="card mb-2"><div class="card-header"><h2 class="card-title">Assigned Room &amp; Bed</h2></div><div id="my-room-summary"></div></section>
+
+        <div id="requests" class="charts-grid">
+          <form id="leave-form" class="card">
+            <div class="card-header"><h2 class="card-title">Leave / Absence Request</h2></div>
+            <div class="form-grid">
+              <div class="field"><label for="lv-from">From Date</label><input id="lv-from" type="date" required></div>
+              <div class="field"><label for="lv-to">To Date</label><input id="lv-to" type="date" required></div>
+            </div>
+            <div class="field"><label for="lv-reason">Reason</label><input id="lv-reason" required></div>
+            <button type="submit" class="btn btn-primary">Submit Leave Notice</button>
+          </form>
+
+          <form id="room-change-form" class="card">
+            <div class="card-header"><h2 class="card-title">Room Change Request</h2></div>
+            <div class="field"><label for="rc-type">Preferred Room Type</label><select id="rc-type"><option>Single Sharing</option><option>Double Sharing</option><option>Triple Sharing</option></select></div>
+            <div class="field"><label for="rc-reason">Reason</label><input id="rc-reason" required></div>
+            <button type="submit" class="btn btn-gold">Request Room Change</button>
+          </form>
+
+          <div id="checkout">
+          <form id="checkout-req-form" class="card">
+            <div class="card-header"><h2 class="card-title">Checkout / Notice Period Request</h2></div>
+            <div class="field"><label for="co-date">Planned Checkout Date</label><input id="co-date" type="date" required></div>
+            <div class="field"><label for="co-notes">Notes</label><input id="co-notes" placeholder="Optional forwarding or settlement notes"></div>
+            <button type="submit" class="btn btn-danger">Submit Checkout Request</button>
+          </form>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <section class="card"><div class="card-header"><h2 class="card-title">My Leave History</h2></div><div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Dates</th><th>Reason</th><th>Status</th></tr></thead><tbody id="my-leaves-body"></tbody></table></div></section>
+          <section class="card"><div class="card-header"><h2 class="card-title">My Room Change Requests</h2></div><div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Preference</th><th>Reason</th><th>Status</th></tr></thead><tbody id="my-rc-body"></tbody></table></div></section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/guest.js"></script>
+</body>
+</html>

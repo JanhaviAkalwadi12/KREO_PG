@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Announcements &amp; Notices | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="notifications">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="announcement-form" class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Publish Announcement / Operational Notice</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="ann-title">Title *</label><input id="ann-title" required></div>
+            <div class="field"><label for="ann-cat">Category</label><select id="ann-cat"><option>General</option><option>Rent Reminder</option><option>Food Update</option><option>Maintenance</option><option>Water Shutdown</option><option>Electricity Shutdown</option><option>Wi-Fi Maintenance</option><option>Emergency Notice</option></select></div>
+            <div class="field"><label for="ann-scope">Audience</label><select id="ann-scope"><option value="all_active">All Active Guests</option></select></div>
+          </div>
+          <div class="field"><label for="ann-msg">Message *</label><textarea id="ann-msg" required></textarea></div>
+          <button type="submit" class="btn btn-primary">Publish &amp; Notify Guests</button>
+        </form>
+
+        <section class="card">
+          <div class="card-header"><h2 class="card-title">Announcement History</h2></div>
+          <div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Title</th><th>Category</th><th>Scope</th><th>Message</th><th>Published</th></tr></thead><tbody id="announcements-body"></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

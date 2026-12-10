@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>My Profile | Guest Portal</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/guest.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="profile">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <div class="card">
+          <div class="card-header">
+            <div><h2 class="card-title">Personal Profile (<span id="gp-code">PG----</span>)</h2></div>
+            <div id="gp-status"></div>
+          </div>
+          <form id="guest-profile-form">
+            <div class="form-grid">
+              <div class="field"><label for="gp-name">Full Name (Locked)</label><input id="gp-name" readonly></div>
+              <div class="field"><label for="gp-mobile">Mobile Number</label><input id="gp-mobile" required></div>
+              <div class="field"><label for="gp-email">Email</label><input id="gp-email" type="email"></div>
+              <div class="field"><label for="gp-org">College / Company</label><input id="gp-org"></div>
+              <div class="field"><label for="gp-emergency">Emergency Contact</label><input id="gp-emergency" required></div>
+              <div class="field"><label for="gp-guardian">Guardian Contact</label><input id="gp-guardian" required></div>
+            </div>
+            <div class="field"><label for="gp-address">Permanent Address</label><textarea id="gp-address" required></textarea></div>
+            <button type="submit" class="btn btn-primary">Save Contact Changes</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/guest.js"></script>
+</body>
+</html>

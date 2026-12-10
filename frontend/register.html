@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Guest Registration | PG Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body style="padding:1.5rem;">
+  <main style="max-inline-size:840px;margin:0 auto;">
+    <div class="flex-between mb-2">
+      <div>
+        <h1 data-pg-name>Royal Haven Luxury PG</h1>
+        <p class="muted">Guest Admission Registration — A unique permanent Guest ID will be generated automatically.</p>
+      </div>
+      <a href="/login.html" class="btn btn-outline">Already Registered? Sign In</a>
+    </div>
+
+    <div class="card">
+      <div id="register-error" role="alert" class="badge badge-danger mb-2" style="display:block;border-radius:8px;padding:0.75rem;" hidden></div>
+
+      <form id="register-form" method="POST">
+        <div class="form-grid">
+          <div class="field">
+            <label for="reg-full-name">Full Name *</label>
+            <input id="reg-full-name" name="full_name" autocomplete="name" required data-error="e-fn">
+            <span id="e-fn" class="error-msg">Enter your full legal name.</span>
+          </div>
+          <div class="field">
+            <label for="reg-mobile">Mobile Number *</label>
+            <input id="reg-mobile" name="mobile" type="tel" autocomplete="tel" required data-error="e-mob">
+            <span id="e-mob" class="error-msg">Enter a valid mobile number.</span>
+          </div>
+          <div class="field">
+            <label for="reg-email">Email Address</label>
+            <input id="reg-email" name="email" type="email" autocomplete="email" data-error="e-em">
+            <span id="e-em" class="error-msg">Enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label for="reg-gender">Gender *</label>
+            <select id="reg-gender" name="gender" required>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reg-dob">Date of Birth</label>
+            <input id="reg-dob" name="date_of_birth" type="date" autocomplete="bday">
+          </div>
+          <div class="field">
+            <label for="reg-org">College or Company</label>
+            <input id="reg-org" name="organization_name" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="reg-emergency">Emergency Contact *</label>
+            <input id="reg-emergency" name="emergency_contact" required>
+          </div>
+          <div class="field">
+            <label for="reg-guardian">Parent / Guardian Contact *</label>
+            <input id="reg-guardian" name="parent_guardian_contact" required>
+          </div>
+          <div class="field">
+            <label for="reg-room-type">Preferred Room Type</label>
+            <select id="reg-room-type" name="preferred_room_type">
+              <option value="Single Sharing">Single Sharing</option>
+              <option value="Double Sharing" selected>Double Sharing</option>
+              <option value="Triple Sharing">Triple Sharing</option>
+              <option value="Four Sharing">Four Sharing</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reg-joining-date">Expected Joining Date</label>
+            <input id="reg-joining-date" name="expected_joining_date" type="date">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="reg-address">Permanent Address *</label>
+          <textarea id="reg-address" name="permanent_address" autocomplete="street-address" required></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="reg-password">Password *</label>
+            <span class="hint">Min 8 characters with uppercase, lowercase, and number.</span>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" required data-error="e-pw">
+            <span id="e-pw" class="error-msg">Password must include uppercase, lowercase, and a digit (8+ chars).</span>
+          </div>
+          <div class="field">
+            <label for="reg-confirm-password">Confirm Password *</label>
+            <input id="reg-confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <div class="field">
+            <label for="reg-photo">Profile Photograph (JPG/PNG/WEBP)</label>
+            <input id="reg-photo" type="file" accept=".jpg,.jpeg,.png,.webp">
+          </div>
+          <div class="field">
+            <label for="reg-id-doc">ID Document Upload (PDF/JPG/PNG)</label>
+            <input id="reg-id-doc" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp">
+          </div>
+        </div>
+
+        <div class="flex-between mt-2">
+          <span class="hint">Registration requires verification &amp; approval by PG Administration before room check-in.</span>
+          <button type="submit" class="btn btn-primary">Submit Registration</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <dialog id="reg-success-dialog" closedby="closerequest" aria-labelledby="rs-title">
+    <div class="dialog-head"><h1 id="rs-title">Registration Submitted Successfully</h1></div>
+    <div class="dialog-body" style="text-align:center;">
+      <p class="muted">Please save your permanent Guest ID. You will use this ID to sign in:</p>
+      <div id="generated-guest-id" style="font-size:2.2rem;font-weight:800;letter-spacing:0.06em;color:var(--champagne-gold);padding:0.75rem;border:2px dashed var(--champagne-gold);border-radius:12px;margin-block:0.75rem;">PG0001</div>
+      <p>Current Status: <strong id="reg-status-badge">Registration Pending</strong></p>
+      <p class="hint">Once verified and approved by the administrator, your room &amp; bed allocation will appear in your portal.</p>
+    </div>
+    <div class="dialog-foot">
+      <a href="/login.html" class="btn btn-primary">Proceed to Login</a>
+    </div>
+  </dialog>
+
+  <script type="module" src="/assets/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+@layer utilities {
+  .mobile-menu-btn {
+    display: none;
+  }
+  .sidebar-backdrop {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .app-shell,
+    .app-shell.sidebar-collapsed {
+      grid-template-columns: 1fr;
+    }
+    .mobile-menu-btn {
+      display: grid;
+    }
+    .sidebar {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: 272px;
+      transform: translateX(-105%);
+      transition: transform 220ms ease;
+    }
+    .app-shell.mobile-nav-open .sidebar {
+      transform: translateX(0);
+    }
+    .app-shell.mobile-nav-open .sidebar-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 24, 39, 0.55);
+      z-index: 35;
+    }
+    .topbar {
+      padding: 0.75rem 1rem;
+    }
+    .content-area {
+      padding: 1rem;
+    }
+    .global-search {
+      inline-size: 150px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .global-search {
+      display: none;
+    }
+    .charts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    .sidebar, .topbar, .quick-action-fab, .no-print {
+      display: none !important;
+    }
+    .app-shell {
+      grid-template-columns: 1fr !important;
+    }
+    body {
+      background: #fff;
+      color: #000;
+    }
+  }
+}

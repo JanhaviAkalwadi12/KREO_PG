@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Visitor Management | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="visitors">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="visitor-form" class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Record Visitor Entry</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="vis-guest-id">Guest Visited</label><select id="vis-guest-id" required></select></div>
+            <div class="field"><label for="vis-name">Visitor Name *</label><input id="vis-name" required></div>
+            <div class="field"><label for="vis-mobile">Visitor Mobile *</label><input id="vis-mobile" required></div>
+            <div class="field"><label for="vis-purpose">Purpose *</label><input id="vis-purpose" required></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Check-in Visitor</button>
+        </form>
+
+        <section class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Visitor Entry &amp; Exit Register</h2></div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Visitor register">
+            <table class="data-table">
+              <thead><tr><th>Visitor</th><th>Visiting</th><th>Purpose</th><th>Entry</th><th>Exit</th></tr></thead>
+              <tbody id="visitors-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header"><h2 class="card-title">Guest Pre-Approval Requests</h2></div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Visitor requests">
+            <table class="data-table">
+              <thead><tr><th>Guest</th><th>Visitor</th><th>Expected</th><th>Status</th><th>Decision</th></tr></thead>
+              <tbody id="visitor-req-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

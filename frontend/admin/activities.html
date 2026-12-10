@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Activity Logs | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="activities">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="activity-filter-form" class="filter-bar">
+          <div class="field"><label for="act-module">Module</label>
+            <select id="act-module"><option value="">All Modules</option><option>Auth</option><option>Registration</option><option>Guests</option><option>Rooms</option><option>Rent</option><option>Payments</option><option>Receipts</option><option>Deposits</option><option>Complaints</option><option>Expenses</option><option>Documents</option><option>Announcements</option><option>Settings</option></select>
+          </div>
+          <div class="field"><label for="act-guest">Guest ID</label><input id="act-guest" placeholder="PG0001"></div>
+          <div class="field"><label for="act-from">From Date</label><input id="act-from" type="date"></div>
+          <button type="submit" class="btn btn-primary">Filter Logs</button>
+        </form>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Audit trail logs">
+          <table class="data-table"><thead><tr><th>Timestamp</th><th>Actor</th><th>Module</th><th>Action</th><th>Description</th><th>Status</th></tr></thead><tbody id="activities-body"></tbody></table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

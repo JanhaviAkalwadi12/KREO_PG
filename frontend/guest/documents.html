@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>My Documents | Guest Portal</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/guest.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="documents">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="guest-doc-upload-form" class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Upload Private Document</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="gd-type">Document Type</label><select id="gd-type"><option>ID Proof</option><option>Profile Photo</option><option>Admission Form</option><option>Other</option></select></div>
+            <div class="field"><label for="gd-file">Select File (PDF/JPG/PNG/WEBP)</label><input id="gd-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Upload Securely</button>
+        </form>
+
+        <div class="charts-grid">
+          <section class="card"><div class="card-header"><h2 class="card-title">My Uploaded Documents</h2></div><div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Type</th><th>File</th><th>Verification</th><th>Download</th></tr></thead><tbody id="my-docs-body"></tbody></table></div></section>
+          <section class="card"><div class="card-header"><h2 class="card-title">My Rental Agreements</h2></div><div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Number</th><th>Term</th><th>Monthly Rent</th><th>Status</th></tr></thead><tbody id="my-agreements-body"></tbody></table></div></section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/guest.js"></script>
+</body>
+</html>

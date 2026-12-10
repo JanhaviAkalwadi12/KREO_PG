@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Expenses, Accounting &amp; Utilities | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="expenses">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <section class="kpi-grid">
+          <div class="kpi-card kpi-accent-green"><span class="kpi-label">Operating Income (Verified Rent)</span><span class="kpi-value" id="acc-income">INR 0</span></div>
+          <div class="kpi-card kpi-accent-red"><span class="kpi-label">Operating Expenses</span><span class="kpi-value" id="acc-expense">INR 0</span></div>
+          <div class="kpi-card kpi-accent-gold"><span class="kpi-label">Net Operating Profit</span><span class="kpi-value" id="acc-profit">INR 0</span></div>
+          <div class="kpi-card kpi-accent-navy"><span class="kpi-label">Liability: Security Deposits Held</span><span class="kpi-value" id="acc-deposits">INR 0</span></div>
+        </section>
+
+        <div class="charts-grid">
+          <form id="expense-form" class="card">
+            <div class="card-header"><h2 class="card-title">Record Operating Expense</h2></div>
+            <div class="form-grid">
+              <div class="field"><label for="exp-cat">Category</label><select id="exp-cat"><option>Electricity</option><option>Water</option><option>Internet</option><option>Grocery</option><option>Staff salary</option><option>Cleaning</option><option>Repairs</option><option>Maintenance</option><option>Laundry</option><option>Furniture</option><option>Other</option></select></div>
+              <div class="field"><label for="exp-title">Title *</label><input id="exp-title" required></div>
+              <div class="field"><label for="exp-vendor">Vendor Name</label><input id="exp-vendor"></div>
+              <div class="field"><label for="exp-amount">Amount (INR) *</label><input id="exp-amount" type="number" step="0.01" min="1" required></div>
+              <div class="field"><label for="exp-date">Date *</label><input id="exp-date" type="date" required></div>
+              <div class="field"><label for="exp-mode">Payment Mode</label><select id="exp-mode"><option>UPI</option><option>Bank Transfer</option><option>Cash</option></select></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Expense</button>
+          </form>
+
+          <div id="utilities">
+          <form id="utility-form" class="card">
+            <div class="card-header"><h2 class="card-title">Electricity &amp; Utility Meter Bill</h2></div>
+            <div class="form-grid">
+              <div class="field"><label for="ut-type">Utility</label><select id="ut-type"><option>Electricity</option><option>Water</option><option>Internet</option><option>Generator</option></select></div>
+              <div class="field"><label for="ut-month">Month</label><input id="ut-month" type="month" required></div>
+              <div class="field"><label for="ut-prev">Prev Reading</label><input id="ut-prev" type="number" step="0.01"></div>
+              <div class="field"><label for="ut-curr">Curr Reading</label><input id="ut-curr" type="number" step="0.01"></div>
+              <div class="field"><label for="ut-amount">Bill Amount *</label><input id="ut-amount" type="number" step="0.01" min="0" required></div>
+            </div>
+            <button type="submit" class="btn btn-gold">Log Utility Bill</button>
+          </form>
+          </div>
+        </div>
+
+        <section class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Expenses Ledger</h2></div>
+          <div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Code</th><th>Category</th><th>Title / Vendor</th><th>Date</th><th>Amount</th></tr></thead><tbody id="expenses-body"></tbody></table></div>
+        </section>
+        <section class="card">
+          <div class="card-header"><h2 class="card-title">Utility Bills</h2></div>
+          <div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Utility</th><th>Month</th><th>Units</th><th>Amount</th><th>Status</th></tr></thead><tbody id="utilities-body"></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    document.getElementById('exp-date').value=new Date().toISOString().slice(0,10);
+    document.getElementById('ut-month').value=new Date().toISOString().slice(0,7);
+  </script>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

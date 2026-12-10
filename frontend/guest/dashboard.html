@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>My Dashboard | Guest Portal</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/guest.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="dashboard">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <section class="guest-hero">
+          <div>
+            <div class="guest-id-pill">Guest ID: <span id="gh-code">PG----</span></div>
+            <h2 id="gh-name" class="mt-1">Welcome</h2>
+            <div id="gh-room" style="color:rgba(247,245,240,0.85);">Loading room details...</div>
+          </div>
+          <div id="gh-status"></div>
+        </section>
+
+        <section id="guest-kpis" class="kpi-grid"></section>
+
+        <div class="charts-grid">
+          <article class="card">
+            <div class="card-header"><h2 class="card-title">Recent Notifications</h2><a href="/guest/announcements.html" class="btn btn-sm btn-outline">Notices</a></div>
+            <div id="guest-recent-notifs"></div>
+          </article>
+          <article class="card">
+            <div class="card-header"><h2 class="card-title">My Recent Complaints</h2><a href="/guest/complaints.html" class="btn btn-sm btn-primary">Raise Complaint</a></div>
+            <div id="guest-recent-complaints"></div>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/guest.js"></script>
+</body>
+</html>

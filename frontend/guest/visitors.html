@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Visitor Requests | Guest Portal</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/guest.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="visitors">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="guest-visitor-form" class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Request Visitor Approval</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="gv-name">Visitor Name *</label><input id="gv-name" required></div>
+            <div class="field"><label for="gv-mobile">Visitor Mobile *</label><input id="gv-mobile" required></div>
+            <div class="field"><label for="gv-purpose">Purpose *</label><input id="gv-purpose" required></div>
+            <div class="field"><label for="gv-date">Expected Date *</label><input id="gv-date" type="date" required></div>
+            <div class="field"><label for="gv-time">Expected Time</label><input id="gv-time" placeholder="05:00 PM"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Approval Request</button>
+        </form>
+
+        <div class="charts-grid">
+          <section class="card"><div class="card-header"><h2 class="card-title">My Visitor Requests</h2></div><div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Visitor</th><th>Purpose</th><th>Expected</th><th>Status</th></tr></thead><tbody id="gv-requests-body"></tbody></table></div></section>
+          <section class="card"><div class="card-header"><h2 class="card-title">My Visitor History</h2></div><div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Visitor</th><th>Purpose</th><th>Entry</th><th>Exit</th></tr></thead><tbody id="gv-history-body"></tbody></table></div></section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>document.getElementById('gv-date').value=new Date().toISOString().slice(0,10);</script>
+  <script type="module" src="/assets/js/guest.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Owner Dashboard | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <section id="dashboard-kpis" class="kpi-grid" aria-label="Business Key Performance Indicators">
+          <div class="kpi-card"><div class="skeleton"></div><div class="skeleton mt-1"></div></div>
+          <div class="kpi-card"><div class="skeleton"></div><div class="skeleton mt-1"></div></div>
+          <div class="kpi-card"><div class="skeleton"></div><div class="skeleton mt-1"></div></div>
+          <div class="kpi-card"><div class="skeleton"></div><div class="skeleton mt-1"></div></div>
+        </section>
+
+        <section class="charts-grid" aria-label="Analytics Charts">
+          <article class="card"><div class="card-header"><h2 class="card-title">Monthly Rent Collection</h2></div><div class="chart-box"><canvas id="chart-rent-collection"></canvas></div></article>
+          <article class="card"><div class="card-header"><h2 class="card-title">Income vs Expenses</h2></div><div class="chart-box"><canvas id="chart-income-expense"></canvas></div></article>
+          <article class="card"><div class="card-header"><h2 class="card-title">Bed Occupancy</h2></div><div class="chart-box"><canvas id="chart-occupancy"></canvas></div></article>
+          <article class="card"><div class="card-header"><h2 class="card-title">Payment Status</h2></div><div class="chart-box"><canvas id="chart-payment-status"></canvas></div></article>
+          <article class="card"><div class="card-header"><h2 class="card-title">Tenant Admission Trends</h2></div><div class="chart-box"><canvas id="chart-admissions"></canvas></div></article>
+          <article class="card"><div class="card-header"><h2 class="card-title">Complaint Analytics</h2></div><div class="chart-box"><canvas id="chart-complaints"></canvas></div></article>
+        </section>
+
+        <section class="card" aria-labelledby="recent-act-title">
+          <div class="card-header">
+            <h2 id="recent-act-title" class="card-title">Recent Operational Activities</h2>
+            <a href="/admin/activities.html" class="btn btn-sm btn-outline">View All Logs</a>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="recent-act-title">
+            <table class="data-table">
+              <thead><tr><th>Guest / Actor</th><th>Module</th><th>Description</th><th>Status</th><th>Timestamp</th></tr></thead>
+              <tbody id="recent-activities-body"><tr><td colspan="5" class="muted">Loading recent activities...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

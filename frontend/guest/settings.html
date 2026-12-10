@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Account Security | Guest Portal</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/guest.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="settings">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <div class="charts-grid">
+          <form id="guest-change-pwd-form" class="card">
+            <div class="card-header"><h2 class="card-title">Change Password</h2></div>
+            <div class="field"><label for="gs-cur-pwd">Current Password</label><input id="gs-cur-pwd" type="password" required autocomplete="current-password"></div>
+            <div class="field"><label for="gs-new-pwd">New Password</label><input id="gs-new-pwd" type="password" minlength="8" required autocomplete="new-password"></div>
+            <button type="submit" class="btn btn-primary">Update Password</button>
+          </form>
+
+          <form id="guest-notif-pref-form" class="card">
+            <div class="card-header"><h2 class="card-title">Notification Channels</h2></div>
+            <div style="display:flex;flex-direction:column;gap:0.65rem;margin-block-end:1rem;">
+              <label><input id="np-inapp" type="checkbox"> In-App Notifications</label>
+              <label><input id="np-email" type="checkbox"> Email Reminders &amp; Receipts</label>
+              <label><input id="np-whatsapp" type="checkbox"> WhatsApp Rent Reminders</label>
+              <label><input id="np-sms" type="checkbox"> SMS Alerts</label>
+            </div>
+            <button type="submit" class="btn btn-gold">Save Preferences</button>
+          </form>
+
+          <section class="card">
+            <div class="card-header"><h2 class="card-title">Appearance Preference</h2></div>
+            <fieldset style="border:none;padding:0;margin:0;display:flex;gap:1.25rem;flex-wrap:wrap;">
+              <legend class="visually-hidden">Color Scheme</legend>
+              <label><input type="radio" name="theme-choice" value="system" checked> System Default</label>
+              <label><input type="radio" name="theme-choice" value="light"> Light Mode</label>
+              <label><input type="radio" name="theme-choice" value="dark"> Dark Mode</label>
+            </fieldset>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/guest.js"></script>
+</body>
+</html>

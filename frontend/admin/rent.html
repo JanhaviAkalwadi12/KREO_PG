@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Rent Management | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="rent">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <div class="charts-grid">
+          <form id="generate-invoices-form" class="card">
+            <div class="card-header">
+              <h2 class="card-title">Monthly Rent Invoice Generation</h2>
+              <button type="button" id="run-reminders-btn" class="btn btn-sm btn-gold">Run Rent Reminders Now</button>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="gen-month">Billing Month (YYYY-MM)</label><input id="gen-month" type="month" required></div>
+              <div class="field"><label for="gen-utils">Shared Utility Charge (INR)</label><input id="gen-utils" type="number" min="0" value="0"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Generate Monthly Invoices</button>
+          </form>
+
+          <form id="plan-form" class="card">
+            <div class="card-header"><h2 class="card-title">Configure Rent Plan</h2></div>
+            <div class="form-grid">
+              <div class="field"><label for="pl-name">Plan Name</label><input id="pl-name" required placeholder="Double AC Deluxe"></div>
+              <div class="field"><label for="pl-type">Room Type</label><select id="pl-type"><option>Single</option><option selected>Double</option><option>Triple</option><option>Four</option></select></div>
+              <div class="field"><label for="pl-rent">Monthly Rent</label><input id="pl-rent" type="number" min="1" required></div>
+              <div class="field"><label for="pl-dep">Security Deposit</label><input id="pl-dep" type="number" min="0" required></div>
+              <div class="field"><label for="pl-late">Late Fee / Day</label><input id="pl-late" type="number" min="0" value="50"></div>
+              <div class="field"><label for="pl-grace">Grace Days</label><input id="pl-grace" type="number" min="0" value="3"></div>
+              <div class="field"><label for="pl-due">Due Day (1-28)</label><input id="pl-due" type="number" min="1" max="28" value="5"></div>
+              <div class="field" style="justify-content:center;"><label><input id="pl-ac" type="checkbox"> AC Plan</label></div>
+            </div>
+            <button type="submit" class="btn btn-outline">Save Rent Plan</button>
+          </form>
+        </div>
+
+        <section class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Monthly Rent Invoices</h2></div>
+          <form id="invoice-filter-form" class="filter-bar">
+            <div class="field"><label for="f-inv-month">Month</label><input id="f-inv-month" type="month"></div>
+            <div class="field"><label for="f-inv-guest">Guest ID</label><input id="f-inv-guest" placeholder="PG0001"></div>
+            <div class="field"><label for="f-inv-status">Status</label><select id="f-inv-status"><option value="">All</option><option>Pending</option><option>Partial</option><option>Paid</option><option>Overdue</option></select></div>
+            <button type="submit" class="btn btn-primary">Filter</button>
+          </form>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Rent invoices">
+            <table class="data-table">
+              <thead><tr><th>Invoice #</th><th>Guest</th><th>Month &amp; Due</th><th>Total</th><th>Paid / Balance</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="invoices-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Configured Rent Plans</h2></div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Rent plans">
+            <table class="data-table">
+              <thead><tr><th>Plan</th><th>Room</th><th>Monthly</th><th>Deposit</th><th>Late Fee Policy</th></tr></thead>
+              <tbody id="plans-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header"><h2 class="card-title">Automated Reminder Dispatch Audit</h2></div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Reminder dispatch history">
+            <table class="data-table">
+              <thead><tr><th>Invoice</th><th>Guest</th><th>Stage</th><th>Channel</th><th>Delivery Status</th><th>Dispatched</th></tr></thead>
+              <tbody id="reminders-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/rent.js"></script>
+</body>
+</html>

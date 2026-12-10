@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Payment Management | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="payments">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="record-payment-form" class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Record &amp; Verify Payment</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="pay-guest-id">Guest</label><select id="pay-guest-id" required></select></div>
+            <div class="field"><label for="pay-invoice-id">Linked Invoice</label><select id="pay-invoice-id"></select></div>
+            <div class="field"><label for="pay-type">Type</label><select id="pay-type"><option>Rent</option><option>Advance</option><option>Laundry</option></select></div>
+            <div class="field"><label for="pay-amount">Amount (INR) *</label><input id="pay-amount" type="number" step="0.01" min="1" required></div>
+            <div class="field"><label for="pay-mode">Payment Mode</label><select id="pay-mode"><option>UPI</option><option>Cash</option><option>Bank Transfer</option><option>Online Gateway</option></select></div>
+            <div class="field"><label for="pay-ref">Transaction / UTR Reference</label><input id="pay-ref" placeholder="UTR / Receipt Ref"></div>
+            <div class="field"><label for="pay-date">Payment Date</label><input id="pay-date" type="date" required></div>
+            <div class="field"><label for="pay-notes">Notes</label><input id="pay-notes"></div>
+          </div>
+          <div class="flex-between">
+            <label><input id="pay-verify-now" type="checkbox" checked> Verify immediately &amp; generate PDF receipt</label>
+            <button type="submit" class="btn btn-primary">Record Payment</button>
+          </div>
+        </form>
+
+        <form id="pay-filter-form" class="filter-bar">
+          <div class="field"><label for="f-pay-guest">Guest ID</label><input id="f-pay-guest" placeholder="PG0001"></div>
+          <div class="field"><label for="f-pay-status">Status</label><select id="f-pay-status"><option value="">All</option><option>Pending Verification</option><option>Verified</option><option>Failed</option></select></div>
+          <div class="field"><label for="f-pay-mode">Mode</label><select id="f-pay-mode"><option value="">All</option><option>UPI</option><option>Cash</option><option>Bank Transfer</option><option>Online Gateway</option></select></div>
+          <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Payment transactions">
+          <table class="data-table">
+            <thead><tr><th>Payment Code</th><th>Guest</th><th>Type / Mode</th><th>Date</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="payments-body"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/payments.js"></script>
+</body>
+</html>

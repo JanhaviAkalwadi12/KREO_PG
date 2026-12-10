@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Bed Allocation &amp; Check-in | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="beds">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="allocate-form" class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Allocate Bed / Complete Check-in</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="alloc-guest-id">Select Guest</label><select id="alloc-guest-id" required></select></div>
+            <div class="field"><label for="alloc-bed-id">Select Vacant Bed</label><select id="alloc-bed-id" required></select></div>
+            <div class="field"><label for="alloc-date">Check-in Date</label><input id="alloc-date" type="date" required></div>
+            <div class="field"><label for="alloc-rent">Agreed Monthly Rent (INR)</label><input id="alloc-rent" type="number" min="1" placeholder="Defaults to bed rent"></div>
+            <div class="field"><label for="alloc-deposit">Security Deposit Collected (INR)</label><input id="alloc-deposit" type="number" min="0" value="0"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Allocate Bed &amp; Activate Tenant</button>
+        </form>
+
+        <section>
+          <h2 class="card-title mb-2">Live Bed Matrix</h2>
+          <div id="room-occupancy-matrix" class="room-matrix"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>document.getElementById('alloc-date').value=new Date().toISOString().slice(0,10);</script>
+  <script type="module" src="/assets/js/rooms.js"></script>
+</body>
+</html>

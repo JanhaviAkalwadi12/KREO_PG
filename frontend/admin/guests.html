@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Guest Management | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="guests">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <div class="flex-between mb-2">
+          <h2 class="card-title">Residents &amp; Registered Guests</h2>
+          <button type="button" id="open-add-guest-btn" class="btn btn-primary">+ Add Guest Manually</button>
+        </div>
+
+        <form id="guest-filter-form" class="filter-bar">
+          <div class="field"><label for="f-guest-search">Search ID / Name / Mobile</label><input id="f-guest-search" type="search" placeholder="PG0001, name, mobile..."></div>
+          <div class="field"><label for="f-guest-room">Room #</label><input id="f-guest-room" type="text" placeholder="101"></div>
+          <div class="field"><label for="f-guest-status">Registration Status</label>
+            <select id="f-guest-status">
+              <option value="">All Statuses</option>
+              <option>Registration Pending</option><option>Under Verification</option><option>Approved</option>
+              <option>Active Tenant</option><option>Notice Period</option><option>Checked Out</option><option>Rejected</option><option>Inactive</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-guest-pay">Payment Status</label>
+            <select id="f-guest-pay"><option value="">All</option><option>Paid</option><option>Pending</option><option>Overdue</option></select>
+          </div>
+          <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Guest directory">
+          <table class="data-table">
+            <thead><tr><th>Guest ID</th><th>Name &amp; Mobile</th><th>Room / Bed</th><th>Monthly Rent</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="guests-table-body"></tbody>
+          </table>
+        </div>
+
+        <section id="enquiries" class="card mt-3">
+          <div class="card-header"><h2 class="card-title">Admission Enquiries &amp; Booking CRM</h2></div>
+          <form id="enquiry-form" class="form-grid mb-2">
+            <div class="field"><label for="enq-name">Prospective Name *</label><input id="enq-name" required></div>
+            <div class="field"><label for="enq-mobile">Mobile *</label><input id="enq-mobile" required></div>
+            <div class="field"><label for="enq-room-type">Preferred Room</label><select id="enq-room-type"><option>Single Sharing</option><option>Double Sharing</option><option>Triple Sharing</option></select></div>
+            <div class="field"><label for="enq-budget">Budget (INR)</label><input id="enq-budget" type="number" min="0"></div>
+            <div class="field"><label for="enq-notes">Notes</label><input id="enq-notes"></div>
+            <div class="field" style="justify-content:flex-end;"><button type="submit" class="btn btn-gold">Add Enquiry</button></div>
+          </form>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Admission enquiries">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Room Pref</th><th>Budget</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="enquiries-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Guest Dialog -->
+  <dialog id="add-guest-dialog" closedby="closerequest" aria-labelledby="ag-title">
+    <div class="dialog-head"><h1 id="ag-title">Add Guest Manually</h1><form method="dialog"><button type="submit" class="btn btn-sm btn-outline">Close</button></form></div>
+    <form id="add-guest-form">
+      <div class="dialog-body">
+        <div class="form-grid">
+          <div class="field"><label for="ag-name">Full Name *</label><input id="ag-name" required></div>
+          <div class="field"><label for="ag-mobile">Mobile *</label><input id="ag-mobile" required></div>
+          <div class="field"><label for="ag-email">Email</label><input id="ag-email" type="email"></div>
+          <div class="field"><label for="ag-gender">Gender</label><select id="ag-gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="field"><label for="ag-emergency">Emergency Contact *</label><input id="ag-emergency" required></div>
+          <div class="field"><label for="ag-guardian">Guardian Contact *</label><input id="ag-guardian" required></div>
+          <div class="field"><label for="ag-org">College / Company</label><input id="ag-org"></div>
+          <div class="field"><label for="ag-room-type">Preferred Room</label><select id="ag-room-type"><option>Single Sharing</option><option>Double Sharing</option><option>Triple Sharing</option></select></div>
+          <div class="field"><label for="ag-status">Initial Status</label><select id="ag-status"><option>Approved</option><option>Active Tenant</option><option>Registration Pending</option></select></div>
+          <div class="field"><label for="ag-pwd">Initial Password *</label><input id="ag-pwd" type="password" minlength="8" required></div>
+        </div>
+        <div class="field"><label for="ag-address">Permanent Address *</label><textarea id="ag-address" required></textarea></div>
+      </div>
+      <div class="dialog-foot"><button type="submit" class="btn btn-primary">Create Guest</button></div>
+    </form>
+  </dialog>
+
+  <!-- 9-Tab Guest Profile Dialog -->
+  <dialog id="guest-profile-dialog" closedby="any" aria-labelledby="gp-title" style="inline-size:min(96vw,840px);">
+    <div class="dialog-head"><h1 id="gp-title">Guest Profile</h1><form method="dialog"><button type="submit" class="btn btn-sm btn-outline">Close</button></form></div>
+    <div class="dialog-body">
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn" data-gp-tab="personal">1. Personal</button>
+        <button type="button" class="tab-btn" data-gp-tab="room">2. Room</button>
+        <button type="button" class="tab-btn" data-gp-tab="payments">3. Rent &amp; Payments</button>
+        <button type="button" class="tab-btn" data-gp-tab="deposit">4. Deposit</button>
+        <button type="button" class="tab-btn" data-gp-tab="documents">5. Documents</button>
+        <button type="button" class="tab-btn" data-gp-tab="complaints">6. Complaints</button>
+        <button type="button" class="tab-btn" data-gp-tab="visitors">7. Visitors</button>
+        <button type="button" class="tab-btn" data-gp-tab="notifications">8. Notifications</button>
+        <button type="button" class="tab-btn" data-gp-tab="activity">9. Activity</button>
+      </div>
+      <div id="gp-tab-content"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

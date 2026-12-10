@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Staff &amp; Attendance | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="staff">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <div class="charts-grid">
+          <form id="staff-form" class="card">
+            <div class="card-header"><h2 class="card-title">Add Staff Member</h2></div>
+            <div class="form-grid">
+              <div class="field"><label for="st-name">Full Name</label><input id="st-name" required></div>
+              <div class="field"><label for="st-role">Designation</label><input id="st-role" required placeholder="Warden / Cook / Cleaner"></div>
+              <div class="field"><label for="st-phone">Phone</label><input id="st-phone" required></div>
+              <div class="field"><label for="st-join">Joining Date</label><input id="st-join" type="date" required></div>
+              <div class="field"><label for="st-salary">Monthly Salary</label><input id="st-salary" type="number" min="0" required></div>
+              <div class="field"><label for="st-shift">Duty Schedule</label><input id="st-shift" placeholder="07:00 AM - 04:00 PM"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Staff</button>
+          </form>
+
+          <form id="attendance-form" class="card">
+            <div class="card-header"><h2 class="card-title">Mark Attendance</h2></div>
+            <div class="field"><label for="att-staff-id">Staff</label><select id="att-staff-id" required></select></div>
+            <div class="form-grid">
+              <div class="field"><label for="att-date">Date</label><input id="att-date" type="date" required></div>
+              <div class="field"><label for="att-status">Status</label><select id="att-status"><option>Present</option><option>Half Day</option><option>Absent</option><option>Leave</option></select></div>
+              <div class="field"><label for="att-in">Check-in Time</label><input id="att-in" placeholder="08:00 AM"></div>
+            </div>
+            <button type="submit" class="btn btn-gold">Save Attendance</button>
+          </form>
+
+          <form id="task-form" class="card">
+            <div class="card-header"><h2 class="card-title">Assign Staff Task</h2></div>
+            <div class="field"><label for="task-staff-id">Staff</label><select id="task-staff-id" required></select></div>
+            <div class="field"><label for="task-title">Task Title</label><input id="task-title" required></div>
+            <div class="field"><label for="task-priority">Priority</label><select id="task-priority"><option>Normal</option><option>High</option><option>Urgent</option><option>Low</option></select></div>
+            <button type="submit" class="btn btn-outline">Assign Task</button>
+          </form>
+        </div>
+
+        <section class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Staff Directory</h2></div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Staff directory">
+            <table class="data-table"><thead><tr><th>Code</th><th>Name</th><th>Designation</th><th>Salary</th><th>Status</th></tr></thead><tbody id="staff-body"></tbody></table>
+          </div>
+        </section>
+        <div class="charts-grid">
+          <section class="card"><div class="card-header"><h2 class="card-title">Recent Attendance</h2></div><div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Staff</th><th>Date</th><th>Status</th><th>Shift</th></tr></thead><tbody id="attendance-body"></tbody></table></div></section>
+          <section class="card"><div class="card-header"><h2 class="card-title">Assigned Tasks</h2></div><div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Staff</th><th>Task</th><th>Priority</th><th>Status</th></tr></thead><tbody id="tasks-body"></tbody></table></div></section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    const d=new Date().toISOString().slice(0,10);
+    document.getElementById('st-join').value=d;
+    document.getElementById('att-date').value=d;
+  </script>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

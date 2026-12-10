@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Food Menu | Guest Portal</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/guest.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="food">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <section class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Weekly Mess Menu</h2></div>
+          <div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Day</th><th>Meal</th><th>Items</th><th>Timings</th></tr></thead><tbody id="guest-food-body"></tbody></table></div>
+        </section>
+
+        <div class="charts-grid">
+          <form id="guest-food-form" class="card">
+            <div class="card-header"><h2 class="card-title">Meal Opt-In / Opt-Out &amp; Feedback</h2></div>
+            <div class="form-grid">
+              <div class="field"><label for="gf-date">Date</label><input id="gf-date" type="date" required></div>
+              <div class="field"><label for="gf-meal">Meal</label><select id="gf-meal"><option>Breakfast</option><option>Lunch</option><option>Evening Snacks</option><option>Dinner</option></select></div>
+              <div class="field"><label for="gf-type">Action / Type</label><select id="gf-type"><option>Rating</option><option>Opt-Out</option><option>Opt-In</option><option>Complaint</option></select></div>
+              <div class="field"><label for="gf-rating">Rating (1-5)</label><input id="gf-rating" type="number" min="1" max="5" value="5" required></div>
+            </div>
+            <div class="field"><label for="gf-comments">Comments</label><input id="gf-comments" placeholder="Optional note or dietary preference"></div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </form>
+
+          <section class="card">
+            <div class="card-header"><h2 class="card-title">My Meal Feedback Log</h2></div>
+            <div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Date</th><th>Meal</th><th>Status</th><th>Notes</th></tr></thead><tbody id="guest-food-feedback-body"></tbody></table></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/guest.js"></script>
+</body>
+</html>

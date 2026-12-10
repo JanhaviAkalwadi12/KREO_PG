@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Royal Haven PG Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <header style="background:linear-gradient(135deg,#0D1827 0%,#14243A 55%,#243F65 100%);color:#F7F5F0;border-block-end:3px solid #C6A66B;">
+    <div style="max-inline-size:1180px;margin:0 auto;padding:1.1rem 1.5rem;" class="flex-between">
+      <div class="flex-row">
+        <div class="brand-crest" style="inline-size:40px;block-size:40px;border-radius:10px;background:linear-gradient(135deg,#C6A66B,#A88447);color:#0D1827;display:grid;place-items:center;font-weight:800;">PG</div>
+        <div>
+          <strong data-pg-name style="font-size:1.1rem;color:#fff;">Royal Haven Luxury PG</strong>
+          <div style="font-size:0.78rem;color:#E5D4B3;" data-pg-tagline>Refined Paying Guest Living</div>
+        </div>
+      </div>
+      <nav aria-label="Primary" class="flex-row">
+        <a href="/login.html" class="btn btn-outline" style="color:#F7F5F0;border-color:rgba(247,245,240,0.35);">Sign In</a>
+        <a href="/register.html" class="btn btn-gold">Guest Registration</a>
+      </nav>
+    </div>
+
+    <div style="max-inline-size:1180px;margin:0 auto;padding:4.2rem 1.5rem 4.8rem;">
+      <span class="badge badge-gold" style="background:rgba(198,166,107,0.2);color:#E5D4B3;">Royal Modern Luxury Residence &amp; Operations</span>
+      <h1 style="color:#fff;font-size:clamp(2rem,4vw,3.1rem);max-inline-size:18ch;margin-block:0.85rem 1rem;">Complete Digital PG Management Platform</h1>
+      <p style="max-inline-size:60ch;color:rgba(247,245,240,0.84);font-size:1.05rem;">
+        Seamless room &amp; bed allocation, automated monthly rent billing, instant PDF receipts, security deposit accounting, mess menus, visitor logs, and dedicated guest portals.
+      </p>
+      <div class="flex-row mt-3">
+        <a href="/register.html" class="btn btn-gold">Apply as New Guest</a>
+        <a href="/login.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">Owner / Guest Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" style="max-inline-size:1180px;margin:0 auto;padding:2.5rem 1.5rem;">
+    <section aria-label="Core capabilities">
+      <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;">
+        <article class="card">
+          <span class="badge badge-info mb-2">Unique Guest IDs</span>
+          <h2>Instant PG0001 Onboarding</h2>
+          <p class="muted mt-1">Applicants receive a permanent unique Guest ID upon registration, tracked through verification, approval, and bed check-in.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-success mb-2">Automated Billing</span>
+          <h2>Monthly Rent &amp; PDF Receipts</h2>
+          <p class="muted mt-1">Automated invoice generation, configurable reminders, UPI/Bank/Gateway verification, and downloadable official PDF receipts.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-gold mb-2">Strict Isolation</span>
+          <h2>Dedicated Resident Portal</h2>
+          <p class="muted mt-1">Residents securely access only their own rent dues, receipts, deposits, documents, mess menu, visitor requests, and complaints.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-warning mb-2">Full Business Control</span>
+          <h2>Owner Operations Suite</h2>
+          <p class="muted mt-1">Visual room &amp; bed matrix, staff attendance, expenses, inventory low-stock alerts, utility meters, and Excel/CSV/PDF reports.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-block-start:1px solid var(--border-subtle);padding:1.5rem;text-align:center;" class="muted">
+    <span data-pg-name>Royal Haven Luxury PG</span> • <span data-pg-address>42 Residency Road, Indiranagar, Bengaluru</span> • <span data-pg-phone>+91 98765 43210</span>
+  </footer>
+
+  <script type="module" src="/assets/js/auth.js"></script>
+</body>
+</html>

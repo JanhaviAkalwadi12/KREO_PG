@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Sign In | PG Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body style="display:grid;place-items:center;padding:1.5rem;background:linear-gradient(155deg,var(--bg-app) 0%,var(--bg-subtle) 100%);">
+  <main style="inline-size:min(100%,440px);">
+    <div class="card card-glass" style="padding:2rem;">
+      <div class="flex-row mb-2">
+        <div class="brand-crest" style="inline-size:40px;block-size:40px;border-radius:10px;background:linear-gradient(135deg,#C6A66B,#A88447);color:#0D1827;display:grid;place-items:center;font-weight:800;">PG</div>
+        <div>
+          <h1 style="font-size:1.35rem;" data-pg-name>Royal Haven Luxury PG</h1>
+          <p class="hint" style="margin:0;">Sign in with Owner Username or Guest ID</p>
+        </div>
+      </div>
+
+      <div id="login-alert" role="alert" class="badge badge-danger" style="display:block;border-radius:8px;padding:0.65rem 0.85rem;margin-block-end:1rem;" hidden></div>
+
+      <form id="login-form" method="POST">
+        <div class="field">
+          <label for="identifier">Username or Guest ID</label>
+          <span class="hint">Example: <code>PG0001</code> or administrator username</span>
+          <input id="identifier" name="identifier" type="text" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" required data-error="err-id">
+          <span id="err-id" class="error-msg">Please enter your username or Guest ID.</span>
+        </div>
+
+        <div class="field">
+          <div class="flex-between">
+            <label for="password">Password</label>
+            <button type="button" data-toggle-password="password" aria-pressed="false" class="btn btn-sm btn-outline" style="min-block-size:28px;padding:0.15rem 0.55rem;">Show</button>
+          </div>
+          <input id="password" name="password" type="password" autocomplete="current-password" required data-error="err-pwd">
+          <span id="err-pwd" class="error-msg">Please enter your password.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="inline-size:100%;">Sign In</button>
+      </form>
+
+      <div class="flex-between mt-3" style="font-size:0.86rem;">
+        <button type="button" command="show-modal" commandfor="reset-dialog" id="open-reset-btn" class="btn btn-sm btn-outline">Forgot Guest Password?</button>
+        <a href="/register.html" class="text-gold" style="font-weight:600;">New Guest? Register</a>
+      </div>
+      <div class="mt-2" style="text-align:center;">
+        <a href="/" class="hint">← Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Forced First-Login Password Change Modal -->
+  <dialog id="force-password-dialog" closedby="none" aria-labelledby="fp-title">
+    <div class="dialog-head"><h1 id="fp-title">Change Default Administrator Password</h1></div>
+    <form method="POST">
+      <div class="dialog-body">
+        <p class="muted">For security, you must change the default bootstrap password immediately before accessing the Admin Dashboard.</p>
+        <div class="field">
+          <label for="force-cur-pwd">Current Password</label>
+          <input id="force-cur-pwd" type="password" required autocomplete="current-password">
+        </div>
+        <div class="field">
+          <label for="force-new-pwd">New Password</label>
+          <span class="hint">At least 8 characters with uppercase, lowercase, and a number.</span>
+          <input id="force-new-pwd" type="password" minlength="8" required autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="force-conf-pwd">Confirm New Password</label>
+          <input id="force-conf-pwd" type="password" minlength="8" required autocomplete="new-password">
+        </div>
+        <div id="force-pwd-error" class="error-msg" style="display:block;" hidden></div>
+      </div>
+      <div class="dialog-foot">
+        <button type="submit" class="btn btn-primary">Save &amp; Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Guest Password Reset OTP Modal -->
+  <dialog id="reset-dialog" closedby="any" aria-labelledby="reset-title">
+    <div class="dialog-head">
+      <h1 id="reset-title">Guest Password Reset</h1>
+      <form method="dialog"><button type="submit" class="btn btn-sm btn-outline">Close</button></form>
+    </div>
+    <div class="dialog-body">
+      <p id="reset-msg" class="badge badge-info" style="display:block;border-radius:8px;padding:0.65rem;" hidden></p>
+      <form id="reset-request-form">
+        <div class="field">
+          <label for="reset-guest-id">Guest ID</label>
+          <input id="reset-guest-id" type="text" placeholder="PG0001" required>
+        </div>
+        <div class="field">
+          <label for="reset-channel">OTP Delivery Channel</label>
+          <select id="reset-channel">
+            <option value="email">Verified Email</option>
+            <option value="mobile">Registered Mobile SMS</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Request Reset OTP</button>
+      </form>
+
+      <form id="reset-confirm-form" class="mt-3" hidden>
+        <div class="field"><label for="confirm-guest-id">Guest ID</label><input id="confirm-guest-id" type="text" required></div>
+        <div class="field"><label for="reset-otp">6-Digit OTP</label><input id="reset-otp" type="text" inputmode="numeric" required></div>
+        <div class="field"><label for="reset-new-pwd">New Password</label><input id="reset-new-pwd" type="password" minlength="8" required autocomplete="new-password"></div>
+        <button type="submit" class="btn btn-success">Reset Password</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { initDialogLightDismissFallback } from '/assets/js/api.js';
+    initDialogLightDismissFallback();
+    document.getElementById('open-reset-btn')?.addEventListener('click', () => {
+      const d = document.getElementById('reset-dialog');
+      if (!d.open) d.showModal();
+    });
+  </script>
+  <script type="module" src="/assets/js/auth.js"></script>
+</body>
+</html>

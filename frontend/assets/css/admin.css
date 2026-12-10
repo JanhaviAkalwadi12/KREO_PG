@@ -1,0 +1,63 @@
+@layer components {
+  /* Visual Room & Bed Occupancy Matrix */
+  .room-matrix {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1rem;
+  }
+  .room-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+  }
+  .bed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: 0.55rem;
+    margin-block-start: 0.75rem;
+  }
+  .bed-tile {
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.65rem;
+    border: 1px solid transparent;
+    font-size: 0.78rem;
+  }
+  .bed-available {
+    background: rgba(35, 134, 91, 0.12);
+    border-color: rgba(35, 134, 91, 0.4);
+    color: var(--success-green);
+  }
+  .bed-occupied {
+    background: rgba(36, 63, 101, 0.13);
+    border-color: rgba(36, 63, 101, 0.42);
+    color: var(--royal-blue);
+  }
+  .bed-reserved {
+    background: rgba(214, 155, 54, 0.15);
+    border-color: rgba(214, 155, 54, 0.45);
+    color: #9E6B12;
+  }
+  .bed-maintenance {
+    background: rgba(200, 77, 77, 0.13);
+    border-color: rgba(200, 77, 77, 0.45);
+    color: var(--error-red);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-end;
+    margin-block-end: 1rem;
+    padding: 0.9rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+  .filter-bar .field {
+    margin-block-end: 0;
+    min-inline-size: 165px;
+    flex: 1 1 165px;
+  }
+}

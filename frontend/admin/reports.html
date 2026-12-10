@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Reports &amp; Analytics | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="reports">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="report-filter-form" class="filter-bar">
+          <div class="field"><label for="rep-type">Report Type</label>
+            <select id="rep-type">
+              <option value="monthly_rent_collection">Monthly Rent Collection</option>
+              <option value="pending_rent">Pending Rent</option>
+              <option value="overdue_rent">Overdue Rent</option>
+              <option value="guest_registration">Guest Registration</option>
+              <option value="active_inactive_tenants">Active &amp; Inactive Tenants</option>
+              <option value="room_occupancy">Room Occupancy</option>
+              <option value="vacant_beds">Vacant Beds</option>
+              <option value="income">Income Report</option>
+              <option value="expenses">Expenses Report</option>
+              <option value="profit_and_loss">Profit &amp; Loss Statement</option>
+              <option value="security_deposits">Security Deposits</option>
+              <option value="payment_history">Payment History</option>
+              <option value="complaint_history">Complaint History</option>
+              <option value="staff_attendance">Staff Attendance</option>
+              <option value="inventory">Inventory &amp; Assets</option>
+              <option value="checkout_settlements">Checkout Settlements</option>
+            </select>
+          </div>
+          <div class="field"><label for="rep-from">From Date</label><input id="rep-from" type="date"></div>
+          <div class="field"><label for="rep-to">To Date</label><input id="rep-to" type="date"></div>
+          <div class="field"><label for="rep-guest">Guest ID</label><input id="rep-guest" placeholder="PG0001"></div>
+          <div class="field"><label for="rep-room">Room #</label><input id="rep-room" placeholder="101"></div>
+          <button type="submit" class="btn btn-primary">Generate Preview</button>
+        </form>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 id="rep-title" class="card-title">Report Preview</h2>
+            <div class="flex-row">
+              <button type="button" id="export-csv-btn" class="btn btn-sm btn-outline">Export CSV</button>
+              <button type="button" id="export-xlsx-btn" class="btn btn-sm btn-gold">Export Excel</button>
+              <button type="button" id="export-pdf-btn" class="btn btn-sm btn-primary">Export PDF</button>
+            </div>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="rep-title">
+            <table class="data-table">
+              <thead id="rep-head"></thead>
+              <tbody id="rep-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/reports.js"></script>
+</body>
+</html>

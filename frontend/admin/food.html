@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Food &amp; Mess Management | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="food">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="food-menu-form" class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Configure Weekly Food Menu</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="fm-day">Day</label><select id="fm-day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+            <div class="field"><label for="fm-meal">Meal</label><select id="fm-meal"><option>Breakfast</option><option>Lunch</option><option>Evening Snacks</option><option>Dinner</option></select></div>
+            <div class="field"><label for="fm-timings">Timings</label><input id="fm-timings" placeholder="08:00 AM - 09:30 AM"></div>
+            <div class="field" style="justify-content:center;"><label><input id="fm-special" type="checkbox"> Special Meal</label></div>
+          </div>
+          <div class="field"><label for="fm-items">Menu Items *</label><textarea id="fm-items" required placeholder="Idli, Sambar, Chutney, Coffee/Tea"></textarea></div>
+          <button type="submit" class="btn btn-primary">Save Menu Slot</button>
+        </form>
+
+        <section class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Weekly Food Schedule</h2></div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Weekly food menu">
+            <table class="data-table">
+              <thead><tr><th>Day</th><th>Meal</th><th>Items</th><th>Timings</th></tr></thead>
+              <tbody id="food-menu-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header"><h2 class="card-title">Guest Meal Feedback &amp; Opt-Out Log</h2></div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Food feedback">
+            <table class="data-table">
+              <thead><tr><th>Guest</th><th>Meal</th><th>Feedback</th><th>Comments</th></tr></thead>
+              <tbody id="food-feedback-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

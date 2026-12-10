@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Room Management | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="rooms">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <div class="charts-grid">
+          <form id="building-form" class="card">
+            <div class="card-header"><h2 class="card-title">1. Add Building</h2></div>
+            <div class="field"><label for="bl-name">Building Name</label><input id="bl-name" required></div>
+            <div class="field"><label for="bl-code">Code</label><input id="bl-code" required placeholder="BLK-A"></div>
+            <div class="field"><label for="bl-policy">Policy</label><select id="bl-policy"><option>Co-Living</option><option>Men</option><option>Women</option></select></div>
+            <button type="submit" class="btn btn-primary">Add Building</button>
+          </form>
+
+          <form id="floor-form" class="card">
+            <div class="card-header"><h2 class="card-title">2. Add Floor</h2></div>
+            <div class="field"><label for="fl-building-id">Building</label><select id="fl-building-id" required></select></div>
+            <div class="field"><label for="fl-num">Floor Number</label><input id="fl-num" type="number" min="0" value="1" required></div>
+            <div class="field"><label for="fl-label">Label</label><input id="fl-label" required placeholder="First Floor"></div>
+            <button type="submit" class="btn btn-primary">Add Floor</button>
+          </form>
+
+          <form id="room-form" class="card">
+            <div class="card-header"><h2 class="card-title">3. Add Room &amp; Beds</h2></div>
+            <div class="form-grid">
+              <div class="field"><label for="rm-building-id">Building</label><select id="rm-building-id" required></select></div>
+              <div class="field"><label for="rm-floor-id">Floor</label><select id="rm-floor-id" required></select></div>
+              <div class="field"><label for="rm-num">Room #</label><input id="rm-num" required placeholder="101"></div>
+              <div class="field"><label for="rm-type">Type</label><select id="rm-type"><option>Single</option><option selected>Double</option><option>Triple</option><option>Four</option></select></div>
+              <div class="field"><label for="rm-cap">Capacity</label><input id="rm-cap" type="number" min="1" max="6" value="2" required></div>
+              <div class="field"><label for="rm-rent">Base Rent (INR)</label><input id="rm-rent" type="number" min="1" required></div>
+              <div class="field"><label for="rm-bath">Bathroom</label><select id="rm-bath"><option>Attached</option><option>Common</option></select></div>
+              <div class="field" style="justify-content:center;"><label><input id="rm-ac" type="checkbox"> Air Conditioned (AC)</label></div>
+            </div>
+            <button type="submit" class="btn btn-gold">Create Room</button>
+          </form>
+        </div>
+
+        <section class="mt-2">
+          <div class="flex-between mb-2">
+            <h2 class="card-title">Visual Room &amp; Bed Occupancy</h2>
+            <div class="flex-row">
+              <span class="badge badge-success">Green: Available</span>
+              <span class="badge badge-info">Blue: Occupied</span>
+              <span class="badge badge-warning">Amber: Reserved</span>
+              <span class="badge badge-danger">Red: Maintenance</span>
+            </div>
+          </div>
+          <div id="room-occupancy-matrix" class="room-matrix"></div>
+        </section>
+
+        <section id="checkins" class="card mt-3">
+          <div class="card-header"><h2 class="card-title">Check-out Requests &amp; Settlement</h2></div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Checkout requests">
+            <table class="data-table">
+              <thead><tr><th>Guest</th><th>Planned Checkout</th><th>Refund</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="checkouts-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/rooms.js"></script>
+</body>
+</html>

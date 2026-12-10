@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Inventory Management | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="inventory">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="inventory-form" class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Add Asset / Inventory Item</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="inv-name">Item Name *</label><input id="inv-name" required placeholder="Mattress / Fan / Water Purifier"></div>
+            <div class="field"><label for="inv-cat">Category</label><select id="inv-cat"><option>Furniture</option><option>Appliances</option><option>Kitchen Equipment</option><option>Cleaning Materials</option></select></div>
+            <div class="field"><label for="inv-qty">Quantity</label><input id="inv-qty" type="number" min="0" value="1" required></div>
+            <div class="field"><label for="inv-min">Low-Stock Threshold</label><input id="inv-min" type="number" min="0" value="2" required></div>
+            <div class="field"><label for="inv-cost">Purchase Cost (INR)</label><input id="inv-cost" type="number" min="0" value="0"></div>
+            <div class="field"><label for="inv-loc">Location *</label><input id="inv-loc" required placeholder="Room 101 / Store Room"></div>
+            <div class="field"><label for="inv-cond">Condition</label><select id="inv-cond"><option>Good</option><option>Fair</option><option>Damaged</option><option>Needs Replacement</option></select></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Inventory Item</button>
+        </form>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Inventory register">
+          <table class="data-table"><thead><tr><th>Item</th><th>Qty</th><th>Location</th><th>Condition</th><th>Cost</th></tr></thead><tbody id="inventory-body"></tbody></table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

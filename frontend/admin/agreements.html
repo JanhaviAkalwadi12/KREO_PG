@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Documents &amp; Agreements | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-page="agreements">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <div class="charts-grid">
+          <form id="admin-doc-upload-form" class="card">
+            <div class="card-header"><h2 class="card-title">Upload Private Guest Document</h2></div>
+            <div class="field"><label for="doc-guest-id">Guest</label><select id="doc-guest-id" required></select></div>
+            <div class="field"><label for="doc-type">Document Type</label><select id="doc-type"><option>ID Proof</option><option>Rental Agreement</option><option>Admission Form</option><option>Check-in Form</option><option>Check-out Form</option><option>Profile Photo</option></select></div>
+            <div class="field"><label for="doc-file">File (PDF/JPG/PNG/WEBP, max 5MB)</label><input id="doc-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required></div>
+            <button type="submit" class="btn btn-primary">Upload Securely</button>
+          </form>
+
+          <form id="agreement-form" class="card">
+            <div class="card-header"><h2 class="card-title">Create Rental Agreement</h2></div>
+            <div class="form-grid">
+              <div class="field"><label for="agr-guest-id">Guest</label><select id="agr-guest-id" required></select></div>
+              <div class="field"><label for="agr-start">Start Date</label><input id="agr-start" type="date" required></div>
+              <div class="field"><label for="agr-end">Expiry Date</label><input id="agr-end" type="date" required></div>
+              <div class="field"><label for="agr-rent">Monthly Rent</label><input id="agr-rent" type="number" min="1" required></div>
+              <div class="field"><label for="agr-dep">Security Deposit</label><input id="agr-dep" type="number" min="0" required></div>
+            </div>
+            <button type="submit" class="btn btn-gold">Create Agreement</button>
+          </form>
+        </div>
+
+        <section class="card mb-2">
+          <div class="card-header"><h2 class="card-title">Tenant Documents (Authenticated Private Access)</h2></div>
+          <div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Guest</th><th>Type</th><th>Filename</th><th>Verification</th><th>Action</th></tr></thead><tbody id="documents-body"></tbody></table></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header"><h2 class="card-title">Rental Agreements &amp; Expiries</h2></div>
+          <div class="table-wrapper" tabindex="0"><table class="data-table"><thead><tr><th>Agreement #</th><th>Guest</th><th>Term</th><th>Rent / Deposit</th><th>Status</th></tr></thead><tbody id="agreements-body"></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

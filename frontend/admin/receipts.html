@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+  <title>Receipts &amp; Invoices | PGMS</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body data-role="ADMIN">
+  <div id="app-shell" class="app-shell">
+    <div class="main-column">
+      <main class="content-area">
+        <form id="receipt-filter-form" class="filter-bar">
+          <div class="field"><label for="f-rcp-guest">Filter by Guest ID</label><input id="f-rcp-guest" placeholder="PG0001"></div>
+          <button type="submit" class="btn btn-primary">Search Receipts</button>
+        </form>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Issued receipts">
+          <table class="data-table">
+            <thead><tr><th>Receipt #</th><th>Guest</th><th>Period / Room</th><th>Amount Paid</th><th>Mode &amp; Issued</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="receipts-body"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/assets/js/receipts.js"></script>
+</body>
+</html>
