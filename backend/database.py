@@ -9,9 +9,19 @@ class Base(DeclarativeBase):
     pass
 
 
+def normalize_database_url(db_url: str) -> str:
+    """Normalize PostgreSQL URLs to explicitly use psycopg2."""
+    url = db_url.strip().strip('"').strip("'")
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg2://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg2://" + url[len("postgresql://") :]
+    return url
+
+
 def _build_engine():
     settings = get_settings()
-    db_url = settings.DATABASE_URL
+    db_url = normalize_database_url(settings.DATABASE_URL)
 
     if db_url.startswith("sqlite"):
         engine = create_engine(
