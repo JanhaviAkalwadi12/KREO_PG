@@ -1,15 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.py" },
-    { "source": "/", "destination": "/frontend/index.html" },
-    { "source": "/login.html", "destination": "/frontend/login.html" },
-    { "source": "/register.html", "destination": "/frontend/register.html" },
-    { "source": "/admin/(.*)", "destination": "/frontend/admin/$1" },
-    { "source": "/guest/(.*)", "destination": "/frontend/guest/$1" },
-    { "source": "/assets/(.*)", "destination": "/frontend/assets/$1" }
-  ],
   "functions": {
     "api/index.py": {
       "maxDuration": 30
